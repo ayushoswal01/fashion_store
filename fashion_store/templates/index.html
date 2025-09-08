@@ -1,0 +1,613 @@
+{% extends 'base.html' %}
+
+{% block title %}Fashion Store - Discover Your Premium Style{% endblock %}
+
+{% block content %}
+<!-- Enhanced Hero Section with Parallax -->
+<section class="hero-section position-relative overflow-hidden">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="display-3 fw-bold mb-4 animate-on-scroll">
+                        Discover Your 
+                        <span class="text-warning">Premium</span> Style
+                    </h1>
+                    <p class="lead mb-4 animate-on-scroll" data-delay="0.2s">
+                        Explore our curated collection of premium fashion, from timeless classics to cutting-edge trends. 
+                        Experience luxury shopping with personalized style recommendations.
+                    </p>
+                    <div class="hero-buttons animate-on-scroll" data-delay="0.4s">
+                        <a href="/products/" class="btn btn-warning btn-lg me-3 px-4 py-3">
+                            <i class="fas fa-shopping-bag me-2"></i>
+                            Shop Collection
+                        </a>
+                        <a href="#featured" class="btn btn-outline-light btn-lg px-4 py-3">
+                            <i class="fas fa-star me-2"></i>
+                            Featured Items
+                        </a>
+                    </div>
+
+                    <!-- Hero Stats -->
+                    <div class="hero-stats mt-5 animate-on-scroll" data-delay="0.6s">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="stat-number h3 fw-bold text-warning">50K+</div>
+                                <div class="stat-label small">Premium Products</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-number h3 fw-bold text-warning">100K+</div>
+                                <div class="stat-label small">Happy Customers</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-number h3 fw-bold text-warning">25+</div>
+                                <div class="stat-label small">Top Brands</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image text-center animate-on-scroll" data-delay="0.3s">
+                    <div class="hero-graphic">
+                        <i class="fas fa-tshirt" style="font-size: 15rem; opacity: 0.8; color: rgba(255, 255, 255, 0.9);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="hero-decoration">
+        <div class="floating-icon" style="top: 20%; left: 10%;">
+            <i class="fas fa-gem fa-2x text-warning opacity-50"></i>
+        </div>
+        <div class="floating-icon" style="top: 60%; right: 15%;">
+            <i class="fas fa-crown fa-2x text-info opacity-50"></i>
+        </div>
+        <div class="floating-icon" style="bottom: 20%; left: 15%;">
+            <i class="fas fa-sparkles fa-2x text-success opacity-50"></i>
+        </div>
+    </div>
+</section>
+
+<!-- Enhanced Categories Section -->
+<section class="py-5 bg-dark">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="h1 fw-bold text-white animate-on-scroll">Explore Our Collections</h2>
+                <p class="lead text-light animate-on-scroll" data-delay="0.1s">
+                    Discover premium fashion across all categories
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4" id="categoriesGrid">
+            <!-- Loading State -->
+            <div class="col-12 text-center">
+                <div class="d-flex justify-content-center align-items-center py-5">
+                    <div class="spinner-border text-primary me-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <span class="text-light">Loading collections...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enhanced Featured Products Section -->
+<section class="py-5" id="featured">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="h1 fw-bold text-white animate-on-scroll">Featured Products</h2>
+                <p class="lead text-light animate-on-scroll" data-delay="0.1s">
+                    Handpicked premium items just for you
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4" id="featuredProducts">
+            <!-- Loading State -->
+            <div class="col-12 text-center">
+                <div class="d-flex justify-content-center align-items-center py-5">
+                    <div class="spinner-border text-primary me-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <span class="text-light">Loading featured products...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12 text-center animate-on-scroll" data-delay="0.3s">
+                <a href="/products/" class="btn btn-primary btn-lg px-5 py-3">
+                    <i class="fas fa-eye me-2"></i>
+                    View All Products
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enhanced Features Section -->
+<section class="py-5 bg-dark">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 text-center animate-on-scroll">
+                <div class="feature-item p-4 h-100">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-shipping-fast fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="text-white">Free Express Shipping</h5>
+                    <p class="text-light mb-0">Complimentary express shipping on all orders over $50 worldwide</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center animate-on-scroll" data-delay="0.1s">
+                <div class="feature-item p-4 h-100">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-undo-alt fa-3x text-success"></i>
+                    </div>
+                    <h5 class="text-white">Easy 30-Day Returns</h5>
+                    <p class="text-light mb-0">Hassle-free returns and exchanges within 30 days of purchase</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center animate-on-scroll" data-delay="0.2s">
+                <div class="feature-item p-4 h-100">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-shield-check fa-3x text-info"></i>
+                    </div>
+                    <h5 class="text-white">Secure Payments</h5>
+                    <p class="text-light mb-0">256-bit SSL encryption ensures your payment information is always safe</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 text-center animate-on-scroll" data-delay="0.3s">
+                <div class="feature-item p-4 h-100">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-headset fa-3x text-warning"></i>
+                    </div>
+                    <h5 class="text-white">24/7 Premium Support</h5>
+                    <p class="text-light mb-0">Dedicated customer service team available around the clock</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enhanced Newsletter Section -->
+<section class="py-5 bg-gradient">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 animate-on-scroll">
+                <div class="newsletter-content">
+                    <h3 class="h2 fw-bold text-white mb-3">
+                        <i class="fas fa-envelope-open me-3 text-warning"></i>
+                        Stay Updated with Fashion
+                    </h3>
+                    <p class="lead text-light mb-0">
+                        Subscribe to receive exclusive offers, early access to new collections, 
+                        and personalized style recommendations.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6 animate-on-scroll" data-delay="0.2s">
+                <form class="newsletter-form" id="newsletterForm">
+                    <div class="input-group input-group-lg">
+                        <input type="email" class="form-control bg-dark text-white border-secondary" 
+                               placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-warning px-4">
+                            <i class="fas fa-paper-plane me-2"></i>
+                            Subscribe
+                        </button>
+                    </div>
+                    <div class="form-text text-light mt-2">
+                        <i class="fas fa-lock me-1"></i>
+                        We respect your privacy. Unsubscribe at any time.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Custom Styles for Enhanced Animation -->
+<style>
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.animate-on-scroll.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.floating-icon {
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-icon:nth-child(1) { animation-delay: 0s; }
+.floating-icon:nth-child(2) { animation-delay: 2s; }
+.floating-icon:nth-child(3) { animation-delay: 4s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(5deg); }
+    66% { transform: translateY(10px) rotate(-5deg); }
+}
+
+.feature-item {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feature-item:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.bg-gradient {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, var(--bs-info) 100%);
+}
+
+.newsletter-form .form-control:focus {
+    background-color: var(--bs-dark) !important;
+    border-color: var(--bs-warning);
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+    color: white;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Enhanced page functionality with animations
+document.addEventListener('DOMContentLoaded', function() {
+    initializeAnimations();
+    loadEnhancedContent();
+    setupNewsletterForm();
+});
+
+function initializeAnimations() {
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const delay = entry.target.dataset.delay || 0;
+                setTimeout(() => {
+                    entry.target.classList.add('animated');
+                }, delay * 1000);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    // Observe all elements with animate-on-scroll class
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+}
+
+function loadEnhancedContent() {
+    loadCategoriesWithAnimation();
+    loadFeaturedProductsWithAnimation();
+}
+
+function loadCategoriesWithAnimation() {
+    // Simulated categories data (replace with actual API call)
+    const categories = [
+        {
+            name: "Men's Fashion",
+            description: "Premium men's clothing and accessories",
+            productCount: 245,
+            icon: "fa-male",
+            gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+        },
+        {
+            name: "Women's Fashion", 
+            description: "Elegant women's clothing and style essentials",
+            productCount: 378,
+            icon: "fa-female",
+            gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+        },
+        {
+            name: "Kids Collection",
+            description: "Adorable and comfortable kids' clothing",
+            productCount: 156,
+            icon: "fa-child",
+            gradient: "linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)"
+        },
+        {
+            name: "Premium Shoes",
+            description: "Step out in style with our shoe collection", 
+            productCount: 189,
+            icon: "fa-shoe-prints",
+            gradient: "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)"
+        },
+        {
+            name: "Luxury Accessories",
+            description: "Complete your look with premium accessories",
+            productCount: 98,
+            icon: "fa-gem",
+            gradient: "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)"
+        }
+    ];
+
+    setTimeout(() => {
+        displayCategoriesWithAnimation(categories);
+    }, 500);
+}
+
+function displayCategoriesWithAnimation(categories) {
+    const grid = document.getElementById('categoriesGrid');
+    grid.innerHTML = '';
+
+    categories.forEach((category, index) => {
+        const categoryCard = `
+            <div class="col-lg-4 col-md-6 animate-on-scroll" data-delay="${index * 0.1}">
+                <div class="category-card h-100 p-4 rounded-3 text-center position-relative overflow-hidden">
+                    <div class="category-bg position-absolute top-0 start-0 w-100 h-100" 
+                         style="background: ${category.gradient}; opacity: 0.8;"></div>
+                    <div class="category-content position-relative">
+                        <div class="category-icon mb-3">
+                            <i class="fas ${category.icon} fa-4x text-white"></i>
+                        </div>
+                        <h4 class="category-title text-white fw-bold">${category.name}</h4>
+                        <p class="category-description text-white-50 mb-3">${category.description}</p>
+                        <div class="category-count text-white fw-semibold mb-3">
+                            ${category.productCount} Products
+                        </div>
+                        <a href="/products/?category=${category.name.toLowerCase()}" 
+                           class="btn btn-light btn-sm px-4">
+                            Explore Collection
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+        grid.insertAdjacentHTML('beforeend', categoryCard);
+    });
+
+    // Re-observe new elements for animations
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        if (!el.classList.contains('animated')) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.dataset.delay || 0;
+                        setTimeout(() => {
+                            entry.target.classList.add('animated');
+                        }, delay * 1000);
+                    }
+                });
+            });
+            observer.observe(el);
+        }
+    });
+}
+
+function loadFeaturedProductsWithAnimation() {
+    // Simulated featured products (replace with actual API call)
+    const products = [
+        {
+            name: "Premium Cotton T-Shirt",
+            price: 39.99,
+            originalPrice: 59.99,
+            discount: 33,
+            rating: 4.8,
+            reviews: 256,
+            image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop",
+            badge: "Best Seller"
+        },
+        {
+            name: "Designer Slim Jeans",
+            price: 129.99,
+            originalPrice: 179.99,
+            discount: 28,
+            rating: 4.9,
+            reviews: 189,
+            image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=500&fit=crop",
+            badge: "New Arrival"
+        },
+        {
+            name: "Athletic Running Shoes",
+            price: 159.99,
+            originalPrice: 199.99,
+            discount: 20,
+            rating: 4.7,
+            reviews: 345,
+            image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=500&fit=crop",
+            badge: "Top Rated"
+        }
+    ];
+
+    setTimeout(() => {
+        displayFeaturedProductsWithAnimation(products);
+    }, 800);
+}
+
+function displayFeaturedProductsWithAnimation(products) {
+    const grid = document.getElementById('featuredProducts');
+    grid.innerHTML = '';
+
+    products.forEach((product, index) => {
+        const productCard = createEnhancedProductCard(product, index);
+        grid.insertAdjacentHTML('beforeend', productCard);
+    });
+
+    // Re-observe new elements for animations
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        if (!el.classList.contains('animated')) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.dataset.delay || 0;
+                        setTimeout(() => {
+                            entry.target.classList.add('animated');
+                        }, delay * 1000);
+                    }
+                });
+            });
+            observer.observe(el);
+        }
+    });
+}
+
+function createEnhancedProductCard(product, index) {
+    const stars = generateStarRating(product.rating);
+    const savings = product.originalPrice - product.price;
+
+    return `
+        <div class="col-lg-4 col-md-6 animate-on-scroll" data-delay="${index * 0.1}">
+            <div class="product-card h-100 bg-dark border-0 rounded-3 overflow-hidden">
+                <div class="position-relative">
+                    <img src="${product.image}" class="card-img-top product-image" 
+                         alt="${product.name}" style="height: 300px; object-fit: cover;">
+                    <div class="position-absolute top-0 start-0 m-3">
+                        <span class="badge bg-danger">${product.badge}</span>
+                    </div>
+                    <div class="position-absolute top-0 end-0 m-3">
+                        <button class="btn btn-sm btn-light rounded-circle" onclick="toggleWishlist(${index})">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="product-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                        <button class="btn btn-primary btn-lg" onclick="quickView(${index})">
+                            <i class="fas fa-eye me-2"></i>Quick View
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="card-title text-white mb-2">${product.name}</h5>
+                    <div class="rating mb-2">
+                        ${stars}
+                        <small class="text-muted ms-2">(${product.reviews} reviews)</small>
+                    </div>
+                    <div class="price-section mb-3">
+                        <span class="price h5 text-success fw-bold">$${product.price}</span>
+                        <span class="original-price text-muted text-decoration-line-through ms-2">$${product.originalPrice}</span>
+                        <small class="text-warning ms-2">Save $${savings.toFixed(2)}</small>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="addToCart(${index})">
+                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function generateStarRating(rating) {
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 >= 0.5;
+    let stars = '';
+
+    for (let i = 0; i < fullStars; i++) {
+        stars += '<i class="fas fa-star text-warning"></i>';
+    }
+
+    if (hasHalfStar) {
+        stars += '<i class="fas fa-star-half-alt text-warning"></i>';
+    }
+
+    const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+    for (let i = 0; i < emptyStars; i++) {
+        stars += '<i class="far fa-star text-warning"></i>';
+    }
+
+    return stars;
+}
+
+function setupNewsletterForm() {
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = this.querySelector('input[type="email"]').value;
+        const button = this.querySelector('button');
+        const originalText = button.innerHTML;
+
+        button.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Subscribing...';
+
+        // Simulate API call
+        setTimeout(() => {
+            showToast('Successfully subscribed to newsletter!', 'success');
+            this.reset();
+            button.disabled = false;
+            button.innerHTML = originalText;
+        }, 2000);
+    });
+}
+
+// Interactive functions
+function toggleWishlist(productIndex) {
+    const button = event.currentTarget;
+    const icon = button.querySelector('i');
+
+    if (icon.classList.contains('far')) {
+        icon.classList.replace('far', 'fas');
+        icon.classList.add('text-danger');
+        showToast('Added to wishlist!', 'success');
+
+        // Bounce animation
+        button.style.animation = 'bounce 0.6s ease';
+        setTimeout(() => button.style.animation = '', 600);
+    } else {
+        icon.classList.replace('fas', 'far');
+        icon.classList.remove('text-danger');
+        showToast('Removed from wishlist', 'info');
+    }
+}
+
+function quickView(productIndex) {
+    showToast('Quick view feature coming soon!', 'info');
+}
+
+function addToCart(productIndex) {
+    showToast('Product added to cart!', 'success');
+    // Update cart count animation would go here
+}
+
+// Add bounce animation styles
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes bounce {
+        0%, 20%, 53%, 80%, 100% { transform: scale(1); }
+        40%, 43% { transform: scale(1.3); }
+        70% { transform: scale(1.1); }
+    }
+
+    .product-overlay {
+        background: rgba(0, 0, 0, 0.8);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    .product-card:hover .product-overlay {
+        opacity: 1;
+    }
+
+    .category-card {
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .category-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+`;
+document.head.appendChild(style);
+</script>
+{% endblock %}

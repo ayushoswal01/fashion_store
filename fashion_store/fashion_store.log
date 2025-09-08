@@ -1,0 +1,110 @@
+INFO 2025-09-06 21:57:58,946 autoreload 9044 19232 Watching for file changes with StatReloader
+INFO 2025-09-06 21:58:03,917 basehttp 9044 3280 "GET / HTTP/1.1" 200 42466
+WARNING 2025-09-06 21:58:04,909 log 9044 3280 Not Found: /favicon.ico
+WARNING 2025-09-06 21:58:04,910 basehttp 9044 3280 "GET /favicon.ico HTTP/1.1" 404 4037
+ERROR 2025-09-06 21:58:16,497 log 9044 17792 Internal Server Error: /products/
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 111, in render
+    self.content = self.rendered_content
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 87, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 69, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: products/product_list.html
+ERROR 2025-09-06 21:58:16,499 basehttp 9044 17792 "GET /products/ HTTP/1.1" 500 90779
+ERROR 2025-09-06 21:58:22,132 log 9044 18592 Internal Server Error: /products/
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 111, in render
+    self.content = self.rendered_content
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 87, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 69, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: products/product_list.html
+ERROR 2025-09-06 21:58:22,134 basehttp 9044 18592 "GET /products/?category=men%27s%20fashion HTTP/1.1" 500 91220
+ERROR 2025-09-06 21:58:36,237 log 9044 9992 Internal Server Error: /cart/
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 111, in render
+    self.content = self.rendered_content
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 87, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 69, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: cart/cart.html
+ERROR 2025-09-06 21:58:36,239 basehttp 9044 9992 "GET /cart/ HTTP/1.1" 500 90479
+ERROR 2025-09-06 21:58:57,176 log 9044 12428 Internal Server Error: /products/
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 111, in render
+    self.content = self.rendered_content
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 87, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 69, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: products/product_list.html
+ERROR 2025-09-06 21:58:57,179 basehttp 9044 12428 "GET /products/ HTTP/1.1" 500 90779
+INFO 2025-09-06 21:59:57,634 autoreload 18692 16728 Watching for file changes with StatReloader
+INFO 2025-09-06 22:00:01,252 basehttp 18692 6080 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:07,804 basehttp 18692 6080 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:12,022 basehttp 18692 6080 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:12,970 basehttp 18692 6080 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:13,401 basehttp 18692 6080 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:13,563 basehttp 18692 6080 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:13,750 basehttp 18692 6080 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:13,979 basehttp 18692 6080 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:25,468 basehttp 18692 6080 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:29,497 basehttp 18692 14864 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:30,675 basehttp 18692 14864 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:31,549 basehttp 18692 14864 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:31,778 basehttp 18692 14864 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:00:50,285 autoreload 4244 1456 Watching for file changes with StatReloader
+INFO 2025-09-06 22:00:58,947 basehttp 4244 5164 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-06 22:01:30,094 autoreload 15356 5736 Watching for file changes with StatReloader
+INFO 2025-09-06 22:01:36,739 basehttp 15356 18700 "GET / HTTP/1.1" 200 42466
+INFO 2025-09-08 10:57:14,773 basehttp 15356 16188 "GET /? HTTP/1.1" 200 42466
+INFO 2025-09-08 10:57:21,713 basehttp 15356 9840 "GET /? HTTP/1.1" 200 42466
+ERROR 2025-09-08 10:57:24,869 log 15356 9840 Internal Server Error: /products/
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 111, in render
+    self.content = self.rendered_content
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 87, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\response.py", line 69, in resolve_template
+    return select_template(template, using=self.using)
+  File "C:\Users\ayush\Downloads\fashion_store_complete_enhanced\fashion_store\venv\lib\site-packages\django\template\loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: products/product_list.html
+ERROR 2025-09-08 10:57:24,874 basehttp 15356 9840 "GET /products/ HTTP/1.1" 500 90780
+INFO 2025-09-08 10:57:28,673 basehttp 15356 9840 "GET /? HTTP/1.1" 200 42466
+INFO 2025-09-08 10:57:29,823 basehttp 15356 9840 "GET /? HTTP/1.1" 200 42466
+INFO 2025-09-08 10:57:31,573 basehttp 15356 17728 "GET /? HTTP/1.1" 200 42466
+INFO 2025-09-08 10:57:35,392 basehttp 15356 17728 "GET /? HTTP/1.1" 200 42466
+INFO 2025-09-08 10:57:48,040 basehttp 15356 8436 "GET /? HTTP/1.1" 200 42466
+INFO 2025-09-08 10:58:56,102 basehttp 15356 20212 "GET / HTTP/1.1" 200 42466
