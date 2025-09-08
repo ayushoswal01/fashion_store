@@ -1,536 +1,771 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Fashion Store - Discover Your Style{% endblock %}</title>
+<html lang="en" data-color-scheme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}Fashion Store - Discover Your Style{% endblock %}
+    </title>
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap 5.3 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Custom Enhanced CSS -->
     <style>
-        :root {
-            --bs-primary: #6f42c1;
-            --bs-secondary: #6c757d;
-            --bs-success: #198754;
-            --bs-info: #0dcaf0;
-            --bs-warning: #ffc107;
-            --bs-danger: #dc3545;
-            --bs-light: #f8f9fa;
-            --bs-dark: #212529;
-            --animation-speed: 0.3s;
+      /* White Theme Variables */
+      :root {
+        --primary-color: #000000;
+        --secondary-color: #6c757d;
+        --accent-color: #007bff;
+        --success-color: #28a745;
+        --warning-color: #ffc107;
+        --danger-color: #dc3545;
+        --background-color: #ffffff;
+        --surface-color: #f8f9fa;
+        --text-color: #212529;
+        --border-color: #dee2e6;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.6;
+      }
+
+      /* Header/Navigation Styles */
+      .main-header {
+        background: var(--background-color);
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--primary-color) !important;
+        font-size: 1.75rem;
+      }
+
+      .nav-link {
+        color: var(--text-color) !important;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover {
+        color: var(--accent-color) !important;
+        transform: translateY(-1px);
+      }
+
+      .nav-link:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 50%;
+        background-color: var(--accent-color);
+        transition: all 0.3s ease;
+      }
+
+      .nav-link:hover:after {
+        width: 100%;
+        left: 0;
+      }
+
+      /* Intro Animation Styles */
+      #intro-animation {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      .intro-brand {
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .intro-features {
+        animation: slideInUp 1s ease-out 0.5s both;
+      }
+
+      .intro-progress {
+        animation: slideInUp 1s ease-out 1s both;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
         }
-
-        /* Enhanced Intro Animation Styles */
-        .intro-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, var(--bs-primary) 0%, var(--bs-info) 100%);
-            z-index: 10000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            opacity: 1;
-            transition: opacity 0.5s ease-out;
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
+      }
 
-        .intro-overlay.fade-out {
-            opacity: 0;
-            pointer-events: none;
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
         }
-
-        .intro-brand {
-            text-align: center;
-            margin-bottom: 3rem;
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
+      }
 
-        .brand-logo {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            animation: logoFloat 3s ease-in-out infinite;
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
         }
-
-        .brand-name {
-            font-size: 3.5rem;
-            font-weight: bold;
-            margin: 0;
-            animation: fadeInUp 1s ease-out;
+        to {
+          opacity: 1;
+          transform: translateX(0);
         }
+      }
 
-        .brand-tagline {
-            font-size: 1.5rem;
-            margin-top: 1rem;
-            opacity: 0.9;
-            animation: fadeInUp 1s ease-out 0.5s both;
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
         }
-
-        .intro-features {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 3rem;
-            max-width: 800px;
+        50% {
+          transform: translateY(-10px);
         }
+      }
 
-        .intro-feature {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 1.1rem;
-            animation: slideInLeft 1s ease-out var(--delay, 0s) both;
+      /* Button Styles */
+      .btn {
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+
+      .btn-dark {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+      }
+
+      .btn-dark:hover {
+        background: var(--secondary-color);
+        border-color: var(--secondary-color);
+        color: white;
+      }
+
+      .btn-outline-dark {
+        background: transparent;
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+
+      .btn-outline-dark:hover {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+      }
+
+      /* Search Styles */
+      .search-container {
+        position: relative;
+        max-width: 400px;
+      }
+
+      .search-input {
+        border: 2px solid var(--border-color);
+        border-radius: 25px;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+      }
+
+      .search-input:focus {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+      }
+
+      /* Cart Badge */
+      .cart-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: var(--danger-color);
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+
+      /* Loading Animation */
+      .loading {
+        background: linear-gradient(
+          90deg,
+          #f0f0f0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 75%
+        );
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+        border-radius: 8px;
+      }
+
+      @keyframes loading {
+        0% {
+          background-position: 200% 0;
         }
-
-        .intro-feature:nth-child(1) { --delay: 1s; }
-        .intro-feature:nth-child(2) { --delay: 1.2s; }
-        .intro-feature:nth-child(3) { --delay: 1.4s; }
-        .intro-feature:nth-child(4) { --delay: 1.6s; }
-
-        .intro-progress {
-            width: 300px;
-            text-align: center;
+        100% {
+          background-position: -200% 0;
         }
+      }
 
-        .progress-bar {
-            width: 100%;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 2px;
-            overflow: hidden;
-            margin-bottom: 1rem;
-        }
+      /* Progress Bar Animation */
+      .progress-bar {
+        transition: width 0.3s ease;
+      }
 
-        .progress-fill {
-            height: 100%;
-            background: white;
-            width: 0%;
-            animation: progressFill 3s ease-out 1s both;
-        }
+      .feature-float {
+        animation: float 3s ease-in-out infinite;
+      }
 
-        .progress-text {
-            font-size: 0.9rem;
-            opacity: 0.8;
-        }
-
-        .skip-intro {
-            position: absolute;
-            top: 2rem;
-            right: 2rem;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all var(--animation-speed) ease;
-            opacity: 0;
-            animation: fadeIn 0.5s ease-out 2s both;
-        }
-
-        .skip-intro:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
-        }
-
-        /* Animations */
-        @keyframes logoFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes progressFill {
-            from { width: 0%; }
-            to { width: 100%; }
-        }
-
-        /* Enhanced main content styles */
-        body {
-            background-color: var(--bs-gray-900);
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .navbar-brand {
-            font-weight: bold;
-            font-size: 1.5rem;
-            color: var(--bs-primary) !important;
-        }
-
-        .hero-section {
-            background: linear-gradient(135deg, var(--bs-primary) 0%, var(--bs-info) 100%);
-            color: white;
-            padding: 100px 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .product-card {
-            transition: all var(--animation-speed) ease;
-            border: none;
-            background: var(--bs-gray-800);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-        }
-
-        .product-image {
-            height: 250px;
-            object-fit: cover;
-            transition: transform var(--animation-speed) ease;
-        }
-
-        .product-card:hover .product-image {
-            transform: scale(1.05);
-        }
-
-        @media (max-width: 768px) {
-            .intro-features {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .brand-name {
-                font-size: 2.5rem;
-            }
-
-            .brand-tagline {
-                font-size: 1.2rem;
-            }
-
-            .intro-progress {
-                width: 250px;
-            }
-        }
+      .feature-float:nth-child(2) {
+        animation-delay: 0.5s;
+      }
+      .feature-float:nth-child(3) {
+        animation-delay: 1s;
+      }
+      .feature-float:nth-child(4) {
+        animation-delay: 1.5s;
+      }
     </style>
 
     {% block extra_css %}{% endblock %}
-</head>
-<body>
-    <!-- Enhanced Intro Animation -->
-    <div class="intro-overlay" id="introOverlay">
-        <div class="intro-brand">
-            <div class="brand-logo">
-                <i class="fas fa-shopping-bag"></i>
-            </div>
-            <h1 class="brand-name">Fashion Store</h1>
-            <div class="brand-tagline">Discover Your Style</div>
-        </div>
+  </head>
+  <body>
+    <!-- Intro Animation (Enhanced) -->
+    <div
+      id="intro-animation"
+      class="d-flex flex-column align-items-center justify-content-center"
+    >
+      <div class="intro-brand text-center">
+        <h1 class="display-3 fw-bold text-dark mb-4">
+          <i class="fas fa-gem text-primary me-3"></i>
+          Fashion Store
+        </h1>
+        <p class="lead text-muted">Discover Your Style</p>
+      </div>
 
-        <div class="intro-features">
-            <div class="intro-feature">
-                <i class="fas fa-star"></i>
-                <span>Premium Quality Fashion</span>
-            </div>
-            <div class="intro-feature">
-                <i class="fas fa-shipping-fast"></i>
-                <span>Free Shipping Worldwide</span>
-            </div>
-            <div class="intro-feature">
-                <i class="fas fa-medal"></i>
-                <span>Latest Trends & Styles</span>
-            </div>
-            <div class="intro-feature">
-                <i class="fas fa-heart"></i>
-                <span>50,000+ Premium Products</span>
-            </div>
+      <div class="intro-features row text-center mt-5 g-4">
+        <div class="col-3">
+          <div class="feature-item p-3 feature-float">
+            <i class="fas fa-award fa-3x text-primary mb-3"></i>
+            <p class="fw-bold text-dark">Premium Quality Fashion</p>
+          </div>
         </div>
-
-        <div class="intro-progress">
-            <div class="progress-bar">
-                <div class="progress-fill"></div>
-            </div>
-            <div class="progress-text">Loading your fashion experience...</div>
+        <div class="col-3">
+          <div class="feature-item p-3 feature-float">
+            <i class="fas fa-shipping-fast fa-3x text-success mb-3"></i>
+            <p class="fw-bold text-dark">Free Shipping Worldwide</p>
+          </div>
         </div>
+        <div class="col-3">
+          <div class="feature-item p-3 feature-float">
+            <i class="fas fa-star fa-3x text-warning mb-3"></i>
+            <p class="fw-bold text-dark">Latest Trends & Styles</p>
+          </div>
+        </div>
+        <div class="col-3">
+          <div class="feature-item p-3 feature-float">
+            <i class="fas fa-tags fa-3x text-info mb-3"></i>
+            <p class="fw-bold text-dark">50,000+ Premium Products</p>
+          </div>
+        </div>
+      </div>
 
-        <button class="skip-intro" onclick="skipIntro()">Skip Intro</button>
+      <div class="intro-progress mt-5">
+        <div class="progress" style="width: 300px; height: 8px">
+          <div
+            class="progress-bar bg-primary"
+            role="progressbar"
+            style="width: 0%"
+            id="loading-progress"
+          ></div>
+        </div>
+        <p class="text-muted mt-3 text-center">
+          Loading your fashion experience...
+        </p>
+
+        <button class="btn btn-outline-dark mt-3" onclick="skipIntro()">
+          <i class="fas fa-forward me-2"></i>Skip
+        </button>
+      </div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <!-- Main Navigation Header -->
+    <header class="main-header d-none" id="main-header">
+      <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand" href="/">
-                <i class="fas fa-shopping-bag"></i> Fashion Store
-            </a>
+          <!-- Brand -->
+          <a class="navbar-brand" href="/">
+            <i class="fas fa-gem me-2 text-primary"></i>
+            FASHION
+          </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+          <!-- Mobile Toggle -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
 
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/products/">Products</a>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown">
-                            Categories
-                        </a>
-                        <ul class="dropdown-menu" id="categoriesList">
-                            <!-- Categories loaded dynamically -->
-                        </ul>
-                    </li>
-                </ul>
+          <!-- Navigation -->
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- Main Navigation -->
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="#women">
+                  <i class="fas fa-female me-1"></i>Women
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#men">
+                  <i class="fas fa-male me-1"></i>Men
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#kids">
+                  <i class="fas fa-child me-1"></i>Kids
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#accessories">
+                  <i class="fas fa-gem me-1"></i>Accessories
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-danger" href="#sale">
+                  <i class="fas fa-fire me-1"></i>Sale
+                </a>
+              </li>
+            </ul>
 
-                <!-- Search Bar -->
-                <form class="d-flex me-3" id="searchForm">
-                    <div class="position-relative">
-                        <input class="form-control" type="search" placeholder="Search products..." id="searchInput">
-                        <div id="searchSuggestions" class="position-absolute bg-dark border rounded mt-1 w-100" style="display: none; z-index: 1000;"></div>
-                    </div>
-                    <button class="btn btn-outline-light ms-2" type="submit">
-                        <i class="fas fa-search"></i>
-                    </button>
-                </form>
-
-                <ul class="navbar-nav">
-                    <!-- Cart -->
-                    <li class="nav-item">
-                        <a class="nav-link position-relative" href="/cart/" id="cartLink">
-                            <i class="fas fa-shopping-cart"></i>
-                            <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" id="cartCount" style="display: none;">0</span>
-                        </a>
-                    </li>
-
-                    <!-- User Account -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-user"></i> <span id="userGreeting">Account</span>
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="/login/" id="loginLink">Login</a></li>
-                            <li><a class="dropdown-item" href="/signup/" id="signupLink">Sign Up</a></li>
-                            <li><hr class="dropdown-divider" id="userDivider" style="display: none;"></li>
-                            <li><a class="dropdown-item" href="/profile/" id="profileLink" style="display: none;">Profile</a></li>
-                            <li><a class="dropdown-item" href="/orders/" id="ordersLink" style="display: none;">Orders</a></li>
-                            <li><a class="dropdown-item" href="#" id="logoutLink" style="display: none;">Logout</a></li>
-                        </ul>
-                    </li>
-                </ul>
+            <!-- Search -->
+            <div class="search-container me-3">
+              <div class="input-group">
+                <input
+                  type="search"
+                  class="form-control search-input"
+                  placeholder="Search fashion..."
+                  aria-label="Search"
+                />
+                <button class="btn btn-outline-dark" type="button">
+                  <i class="fas fa-search"></i>
+                </button>
+              </div>
             </div>
+
+            <!-- User Actions -->
+            <ul class="navbar-nav">
+              <!-- Wishlist -->
+              <li class="nav-item">
+                <a
+                  class="nav-link position-relative"
+                  href="#wishlist"
+                  title="Wishlist"
+                >
+                  <i class="fas fa-heart"></i>
+                  <span class="cart-badge">3</span>
+                </a>
+              </li>
+
+              <!-- User Account -->
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                >
+                  <i class="fas fa-user me-1"></i>Account
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a class="dropdown-item" href="#profile">
+                      <i class="fas fa-user-circle me-2"></i>My Profile
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="#orders">
+                      <i class="fas fa-box me-2"></i>My Orders
+                    </a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="#settings">
+                      <i class="fas fa-cog me-2"></i>Settings
+                    </a>
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <a class="dropdown-item" href="#login">
+                      <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <!-- Shopping Cart -->
+              <li class="nav-item">
+                <a
+                  class="nav-link position-relative"
+                  href="#cart"
+                  title="Shopping Cart"
+                >
+                  <i class="fas fa-shopping-cart"></i>
+                  <span class="cart-badge" id="cart-count">2</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-    </nav>
+      </nav>
+    </header>
 
     <!-- Main Content -->
-    <main>
-        {% block content %}{% endblock %}
+    <main id="main-content" class="d-none">
+      {% block content %}{% endblock %}
     </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-light py-5 mt-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <h5><i class="fas fa-shopping-bag"></i> Fashion Store</h5>
-                    <p>Your premium destination for the latest fashion trends and timeless styles. Experience luxury shopping with our curated collection.</p>
-                </div>
-
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h6>Shop</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-light text-decoration-none">New Arrivals</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Men's Fashion</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Women's Fashion</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Kids Collection</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Sale Items</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h6>Support</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-light text-decoration-none">Size Guide</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Shipping Info</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Returns & Exchanges</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">FAQ</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h6>Company</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-light text-decoration-none">About Us</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Careers</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Press</a></li>
-                        <li><a href="#" class="text-light text-decoration-none">Sustainability</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h6>Connect</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-light text-decoration-none"><i class="fab fa-instagram"></i> Instagram</a></li>
-                        <li><a href="#" class="text-light text-decoration-none"><i class="fab fa-facebook"></i> Facebook</a></li>
-                        <li><a href="#" class="text-light text-decoration-none"><i class="fab fa-twitter"></i> Twitter</a></li>
-                        <li><a href="#" class="text-light text-decoration-none"><i class="fab fa-youtube"></i> YouTube</a></li>
-                    </ul>
-                </div>
+    <footer class="bg-light py-5 mt-5 border-top">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Brand Section -->
+          <div class="col-lg-3 col-md-6">
+            <h5 class="fw-bold mb-3">
+              <i class="fas fa-gem me-2 text-primary"></i>
+              FASHION
+            </h5>
+            <p class="text-muted">
+              Discover premium fashion for every style. Quality, elegance, and
+              sophistication in every piece.
+            </p>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-muted fs-5"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="text-muted fs-5"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="text-muted fs-5"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="text-muted fs-5"
+                ><i class="fab fa-youtube"></i
+              ></a>
             </div>
+          </div>
 
-            <hr class="my-4">
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-6">
+            <h6 class="fw-bold mb-3">Shop</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="#women" class="text-muted text-decoration-none"
+                  >Women's Fashion</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#men" class="text-muted text-decoration-none"
+                  >Men's Fashion</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#kids" class="text-muted text-decoration-none"
+                  >Kids Collection</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#accessories" class="text-muted text-decoration-none"
+                  >Accessories</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#sale" class="text-muted text-decoration-none"
+                  >Sale Items</a
+                >
+              </li>
+            </ul>
+          </div>
 
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <p class="mb-0">&copy; 2025 Fashion Store. All rights reserved.</p>
-                </div>
-                <div class="col-md-6 text-md-end">
-                    <p class="mb-0">
-                        <i class="fab fa-cc-visa fa-2x me-2"></i>
-                        <i class="fab fa-cc-mastercard fa-2x me-2"></i>
-                        <i class="fab fa-cc-amex fa-2x me-2"></i>
-                        <i class="fab fa-cc-paypal fa-2x"></i>
-                    </p>
-                </div>
+          <!-- Support -->
+          <div class="col-lg-2 col-md-6">
+            <h6 class="fw-bold mb-3">Support</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="#contact" class="text-muted text-decoration-none"
+                  >Contact Us</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#size-guide" class="text-muted text-decoration-none"
+                  >Size Guide</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#returns" class="text-muted text-decoration-none"
+                  >Returns & Exchanges</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#shipping" class="text-muted text-decoration-none"
+                  >Shipping Info</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#faq" class="text-muted text-decoration-none">FAQ</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Company -->
+          <div class="col-lg-2 col-md-6">
+            <h6 class="fw-bold mb-3">Company</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="#about" class="text-muted text-decoration-none"
+                  >About Us</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#careers" class="text-muted text-decoration-none"
+                  >Careers</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#press" class="text-muted text-decoration-none"
+                  >Press</a
+                >
+              </li>
+              <li class="mb-2">
+                <a
+                  href="#sustainability"
+                  class="text-muted text-decoration-none"
+                  >Sustainability</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#investors" class="text-muted text-decoration-none"
+                  >Investors</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="col-lg-3 col-md-12">
+            <h6 class="fw-bold mb-3">Stay Updated</h6>
+            <p class="text-muted small mb-3">
+              Subscribe for exclusive offers, early access to new collections,
+              and style tips.
+            </p>
+            <form class="d-flex mb-3">
+              <input
+                type="email"
+                class="form-control me-2"
+                placeholder="Enter your email"
+              />
+              <button class="btn btn-dark" type="submit">Subscribe</button>
+            </form>
+            <div class="d-flex gap-2">
+              <img
+                src="https://via.placeholder.com/40x25/000000/FFFFFF?text=VISA"
+                alt="Visa"
+                class="border rounded"
+              />
+              <img
+                src="https://via.placeholder.com/40x25/000000/FFFFFF?text=MC"
+                alt="Mastercard"
+                class="border rounded"
+              />
+              <img
+                src="https://via.placeholder.com/40x25/000000/FFFFFF?text=AMEX"
+                alt="American Express"
+                class="border rounded"
+              />
             </div>
+          </div>
         </div>
+
+        <hr class="my-4" />
+
+        <!-- Copyright -->
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="text-muted mb-0">
+              &copy; 2024 Fashion Store. All rights reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="text-muted mb-0">
+              Made with <i class="fas fa-heart text-danger"></i> for fashion
+              lovers
+            </p>
+          </div>
+        </div>
+      </div>
     </footer>
 
-    <!-- Bootstrap JS -->
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Enhanced JavaScript -->
     <script>
-        // API Configuration
-        const API_BASE_URL = '/api';
-        let authToken = localStorage.getItem('authToken');
+      // Intro Animation Controller
+      let progress = 0;
+      const progressBar = document.getElementById("loading-progress");
+      const introAnimation = document.getElementById("intro-animation");
+      const mainContent = document.getElementById("main-content");
+      const mainHeader = document.getElementById("main-header");
 
-        // Intro Animation Controller
-        function initIntro() {
-            const introOverlay = document.getElementById('introOverlay');
-            const skipButton = document.querySelector('.skip-intro');
+      function updateProgress() {
+        progress += 1.5;
+        progressBar.style.width = progress + "%";
 
-            // Check if user has seen intro recently
-            const lastIntroTime = localStorage.getItem('lastIntroTime');
-            const now = Date.now();
-            const oneHour = 60 * 60 * 1000;
+        if (progress >= 100) {
+          setTimeout(() => {
+            completeIntro();
+          }, 800);
+        }
+      }
 
-            if (lastIntroTime && (now - parseInt(lastIntroTime)) < oneHour) {
-                skipIntro();
-                return;
+      function completeIntro() {
+        introAnimation.style.opacity = "0";
+        introAnimation.style.transform = "scale(0.95)";
+        introAnimation.style.transition = "all 0.6s ease";
+
+        setTimeout(() => {
+          introAnimation.style.display = "none";
+          mainContent.classList.remove("d-none");
+          mainHeader.classList.remove("d-none");
+
+          // Fade in main content
+          mainContent.style.opacity = "0";
+          mainHeader.style.opacity = "0";
+
+          setTimeout(() => {
+            mainContent.style.opacity = "1";
+            mainHeader.style.opacity = "1";
+            mainContent.style.transition = "opacity 0.6s ease";
+            mainHeader.style.transition = "opacity 0.6s ease";
+          }, 50);
+        }, 600);
+      }
+
+      function skipIntro() {
+        progress = 100;
+        updateProgress();
+      }
+
+      // Auto-progress intro animation
+      const progressInterval = setInterval(() => {
+        updateProgress();
+        if (progress >= 100) {
+          clearInterval(progressInterval);
+        }
+      }, 80);
+
+      // Auto-skip after 5 seconds
+      setTimeout(() => {
+        if (progress < 100) {
+          skipIntro();
+        }
+      }, 5000);
+
+      // Cart and UI interactions
+      document.addEventListener("DOMContentLoaded", function () {
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
             }
-
-            // Auto-hide intro after 4 seconds
-            setTimeout(() => {
-                hideIntro();
-            }, 4000);
-        }
-
-        function skipIntro() {
-            hideIntro();
-        }
-
-        function hideIntro() {
-            const introOverlay = document.getElementById('introOverlay');
-            introOverlay.classList.add('fade-out');
-
-            setTimeout(() => {
-                introOverlay.style.display = 'none';
-            }, 500);
-
-            // Remember that user has seen intro
-            localStorage.setItem('lastIntroTime', Date.now().toString());
-        }
-
-        // Enhanced utility functions
-        function getHeaders() {
-            const headers = {
-                'Content-Type': 'application/json',
-            };
-            if (authToken) {
-                headers['Authorization'] = `Bearer ${authToken}`;
-            }
-            return headers;
-        }
-
-        function showToast(message, type = 'success') {
-            const toastContainer = document.querySelector('.toast-container') || createToastContainer();
-            const toastId = 'toast_' + Date.now();
-
-            const toastHtml = `
-                <div id="${toastId}" class="toast align-items-center text-white bg-${type} border-0" role="alert">
-                    <div class="d-flex">
-                        <div class="toast-body">
-                            <i class="fas fa-${getToastIcon(type)} me-2"></i>
-                            ${message}
-                        </div>
-                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-                    </div>
-                </div>
-            `;
-
-            toastContainer.insertAdjacentHTML('beforeend', toastHtml);
-            const toastElement = document.getElementById(toastId);
-            const toast = new bootstrap.Toast(toastElement);
-            toast.show();
-
-            toastElement.addEventListener('hidden.bs.toast', () => {
-                toastElement.remove();
-            });
-        }
-
-        function getToastIcon(type) {
-            const icons = {
-                success: 'check-circle',
-                danger: 'exclamation-triangle',
-                warning: 'exclamation-circle',
-                info: 'info-circle'
-            };
-            return icons[type] || 'info-circle';
-        }
-
-        function createToastContainer() {
-            const container = document.createElement('div');
-            container.className = 'toast-container position-fixed top-0 end-0 p-3';
-            container.style.zIndex = '9999';
-            document.body.appendChild(container);
-            return container;
-        }
-
-        // Initialize application
-        document.addEventListener('DOMContentLoaded', function() {
-            initIntro();
-            // Add other initialization code here
+          });
         });
+
+        // Search functionality
+        const searchInput = document.querySelector(".search-input");
+        if (searchInput) {
+          searchInput.addEventListener("focus", function () {
+            this.parentElement.style.transform = "scale(1.02)";
+          });
+
+          searchInput.addEventListener("blur", function () {
+            this.parentElement.style.transform = "scale(1)";
+          });
+        }
+
+        // Cart count animation
+        const cartBadge = document.getElementById("cart-count");
+        if (cartBadge) {
+          setInterval(() => {
+            cartBadge.style.animation = "none";
+            setTimeout(() => {
+              cartBadge.style.animation = "float 2s ease-in-out infinite";
+            }, 100);
+          }, 10000);
+        }
+      });
     </script>
 
     {% block extra_js %}{% endblock %}
-</body>
+  </body>
 </html>
